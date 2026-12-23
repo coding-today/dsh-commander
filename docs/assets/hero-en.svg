@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" fill="none" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">DSH Commander</title>
+  <desc id="hero-desc">A multi-expert command layer for DeepSeek Harness: dispatch checks, 19 experts, handoffs, scoreboards and a ledger.</desc>
+
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1600" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B12"/>
+      <stop offset="0.55" stop-color="#09111E"/>
+      <stop offset="1" stop-color="#0B1524"/>
+    </linearGradient>
+    <linearGradient id="hero-card" x1="982" y1="78" x2="1522" y2="454" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F1A2B"/>
+      <stop offset="1" stop-color="#0A111B"/>
+    </linearGradient>
+    <radialGradient id="hero-amber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1280 180) rotate(90) scale(560 420)">
+      <stop stop-color="#F59E0B" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero-teal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 420) rotate(-30) scale(580 360)">
+      <stop stop-color="#14B8A6" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" stroke="#9FB3C8" stroke-opacity="0.045"/>
+    </pattern>
+    <pattern id="hero-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#9FB3C8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="540" fill="url(#hero-bg)"/>
+  <rect width="1600" height="540" fill="url(#hero-grid)"/>
+  <rect x="860" width="740" height="540" fill="url(#hero-dots)"/>
+  <rect width="1600" height="540" fill="url(#hero-amber)"/>
+  <rect width="1600" height="540" fill="url(#hero-teal)"/>
+
+  <g opacity="0.55">
+    <circle cx="1300" cy="270" r="360" stroke="#25405E"/>
+    <circle cx="1300" cy="270" r="304" stroke="#1E334A" stroke-dasharray="3 14"/>
+  </g>
+  <circle cx="1300" cy="270" r="392" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="380 2500" transform="rotate(-150 1300 270)"/>
+
+  <rect x="92" y="68" width="430" height="42" rx="21" fill="#0D1A24" stroke="#29425A"/>
+  <circle cx="116" cy="89" r="10" fill="#34D399" fill-opacity="0.12"/>
+  <circle cx="116" cy="89" r="4.5" fill="#34D399"/>
+  <text x="134" y="95" fill="#AAB8C8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15.5" font-weight="600" letter-spacing="1.7">DEEPSEEK HARNESS PLUGIN</text>
+  <text x="500" y="95" text-anchor="end" fill="#F6B748" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15.5" font-weight="600" letter-spacing="0.5">v0.2.0</text>
+
+  <text x="86" y="254" fill="#F6AE3D" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="108" font-weight="800" letter-spacing="-3.5">DSH</text>
+  <text x="325" y="254" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="108" font-weight="800" letter-spacing="-3.5">Commander</text>
+
+  <text x="92" y="318" fill="#D0DBE8" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500">Multi-expert discipline, built into DeepSeek Harness.</text>
+
+  <text x="92" y="362" fill="#8299B1" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15.5" font-weight="500" letter-spacing="1.2">DISPATCH GATE <tspan fill="#F5A524">/</tspan> 19 EXPERTS <tspan fill="#F5A524">/</tspan> HANDOFFS <tspan fill="#F5A524">/</tspan> SCOREBOARD <tspan fill="#F5A524">/</tspan> LEDGER</text>
+
+  <rect x="92" y="452" width="4" height="20" rx="2" fill="#F5A524"/>
+  <text x="110" y="469" fill="#758CA4" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="1.2">Evidence first. Then a verdict you can trust.</text>
+
+  <rect x="982" y="88" width="540" height="376" rx="24" fill="#03070C" opacity="0.5"/>
+  <rect x="982" y="78" width="540" height="376" rx="24" fill="url(#hero-card)" stroke="#253950" stroke-width="1.5"/>
+  <path d="M1012 78.5H1170" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="1014" cy="111" r="4.2" fill="#FF5F57"/>
+  <circle cx="1029" cy="111" r="4.2" fill="#FEBE2E"/>
+  <circle cx="1044" cy="111" r="4.2" fill="#28C840"/>
+  <text x="1064" y="115.5" fill="#6F89A3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.5" letter-spacing="0.6">commander / active session</text>
+  <rect x="1416" y="95" width="86" height="26" rx="13" fill="#0F2A22" stroke="#1E5542"/>
+  <text x="1459" y="112.5" text-anchor="middle" fill="#4ADE9F" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">READY</text>
+  <path d="M1004 138H1500" stroke="#1C2C40"/>
+
+  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="500">
+    <text x="1006" y="176" fill="#F5A524">›</text>
+    <text x="1024" y="176" fill="#DDE7F3">commander_dispatch_check</text>
+    <text x="1500" y="175" text-anchor="end" fill="#6F8CA7" font-size="11.5" font-weight="600" letter-spacing="1.4">GATE</text>
+
+    <text x="1006" y="214" fill="#F5A524">›</text>
+    <text x="1024" y="214" fill="#DDE7F3">commander_expert brief</text>
+    <text x="1500" y="213" text-anchor="end" fill="#6F8CA7" font-size="11.5" font-weight="600" letter-spacing="1.4">ROSTER</text>
+
+    <text x="1006" y="252" fill="#F5A524">›</text>
+    <text x="1024" y="252" fill="#DDE7F3">commander_handoff</text>
+    <text x="1500" y="251" text-anchor="end" fill="#6F8CA7" font-size="11.5" font-weight="600" letter-spacing="1.4">EVIDENCE</text>
+
+    <text x="1006" y="290" fill="#F5A524">›</text>
+    <text x="1024" y="290" fill="#DDE7F3">commander_scoreboard evolve</text>
+    <text x="1500" y="289" text-anchor="end" fill="#6F8CA7" font-size="11.5" font-weight="600" letter-spacing="1.4">NEXT ROUND</text>
+
+    <text x="1006" y="328" fill="#F5A524">›</text>
+    <text x="1024" y="328" fill="#DDE7F3">commander_ledger</text>
+    <text x="1500" y="327" text-anchor="end" fill="#6F8CA7" font-size="11.5" font-weight="600" letter-spacing="1.4">MEMORY</text>
+  </g>
+
+  <path d="M1004 354H1500" stroke="#1C2C40"/>
+  <text x="1008" y="399" fill="#8299B1" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" letter-spacing="1.5">5 TOOLS <tspan fill="#F5A524">/</tspan> 19 EXPERTS <tspan fill="#F5A524">/</tspan> 1 COMMAND LAYER</text>
+  <text x="1008" y="424" fill="#405970" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" letter-spacing="0.3">every round leaves evidence in .agent/plans</text>
+</svg>

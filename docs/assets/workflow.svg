@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" fill="none" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">The DSH Commander loop</title>
+  <desc id="flow-desc">Five steps: brief the expert, pass the dispatch gate, record the handoff, score the round, then evolve the next brief.</desc>
+
+  <defs>
+    <linearGradient id="flow-bg" x1="0" y1="0" x2="1600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B12"/>
+      <stop offset="0.55" stop-color="#09111E"/>
+      <stop offset="1" stop-color="#0B1524"/>
+    </linearGradient>
+    <radialGradient id="flow-amber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1460 420) rotate(-110) scale(540 360)">
+      <stop stop-color="#F59E0B" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flow-teal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 60) rotate(30) scale(520 320)">
+      <stop stop-color="#14B8A6" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="flow-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" stroke="#9FB3C8" stroke-opacity="0.045"/>
+    </pattern>
+    <linearGradient id="flow-card" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0F1A2B"/>
+      <stop offset="1" stop-color="#0B131F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#flow-bg)"/>
+  <rect width="1600" height="520" fill="url(#flow-grid)"/>
+  <rect width="1600" height="520" fill="url(#flow-amber)"/>
+  <rect width="1600" height="520" fill="url(#flow-teal)"/>
+
+  <path d="M74 48H102" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="116" y="53" fill="#F6B748" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="3">THE COMMAND LOOP</text>
+  <text x="1526" y="53" text-anchor="end" fill="#4E6A83" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="1.6">5 STEPS / 1 FEEDBACK LOOP</text>
+
+  <text x="72" y="110" fill="#F8FAFC" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.5">每一轮，都比上一轮更会派活。</text>
+
+  <g>
+    <rect x="74" y="152" width="268" height="192" rx="18" fill="url(#flow-card)" stroke="#22364D" stroke-width="1.5"/>
+    <text x="96" y="186" fill="#F5A524" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">01</text>
+    <text x="96" y="226" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700">Brief</text>
+    <text x="96" y="264" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">选对人，把七项要求</text>
+    <text x="96" y="287" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">原样写进任务书。</text>
+  </g>
+  <g>
+    <rect x="370" y="152" width="268" height="192" rx="18" fill="url(#flow-card)" stroke="#22364D" stroke-width="1.5"/>
+    <text x="392" y="186" fill="#F5A524" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">02</text>
+    <text x="392" y="226" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700">Gate</text>
+    <text x="392" y="264" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">派发前机械检查：</text>
+    <text x="392" y="287" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">缺执行者或验收标准？拦下。</text>
+  </g>
+  <g>
+    <rect x="666" y="152" width="268" height="192" rx="18" fill="url(#flow-card)" stroke="#22364D" stroke-width="1.5"/>
+    <text x="688" y="186" fill="#F5A524" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">03</text>
+    <text x="688" y="226" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700">Handoff</text>
+    <text x="688" y="264" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">一句话结论，附上</text>
+    <text x="688" y="287" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">可复核的证据与未决项。</text>
+  </g>
+  <g>
+    <rect x="962" y="152" width="268" height="192" rx="18" fill="url(#flow-card)" stroke="#22364D" stroke-width="1.5"/>
+    <text x="984" y="186" fill="#F5A524" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">04</text>
+    <text x="984" y="226" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700">Score</text>
+    <text x="984" y="264" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">加减分必须写理由，</text>
+    <text x="984" y="287" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">指挥官也在牌上。</text>
+  </g>
+  <g>
+    <rect x="1258" y="152" width="268" height="192" rx="18" fill="url(#flow-card)" stroke="#22364D" stroke-width="1.5"/>
+    <text x="1280" y="186" fill="#F5A524" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="600" letter-spacing="2">05</text>
+    <text x="1280" y="226" fill="#F8FAFC" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700">Evolve</text>
+    <text x="1280" y="264" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">把失分项写回下一轮</text>
+    <text x="1280" y="287" fill="#92A8BF" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="14.5">任务书的必写项。</text>
+  </g>
+
+  <g stroke="#F5A524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M346 248H364"/><path d="M358 242L364 248L358 254"/>
+    <path d="M642 248H660"/><path d="M654 242L660 248L654 254"/>
+    <path d="M938 248H956"/><path d="M950 242L956 248L950 254"/>
+    <path d="M1234 248H1252"/><path d="M1246 242L1252 248L1246 254"/>
+  </g>
+
+  <path d="M1392 344V426Q1392 446 1372 446H228Q208 446 208 426V360" stroke="#F5A524" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <path d="M201 367L208 355L215 367" stroke="#F5A524" stroke-opacity="0.8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="800" y="419" text-anchor="middle" fill="#E7B254" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Inter', sans-serif" font-size="16.5" font-weight="500" letter-spacing="0.8">失分项不躺档案里，写进下一轮的任务书。</text>
+
+  <text x="74" y="491" fill="#5D7891" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" letter-spacing="1.8">EVIDENCE IN. BETTER DISPATCH OUT.</text>
+  <text x="1526" y="491" text-anchor="end" fill="#405970" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" letter-spacing="1.4">DSH COMMANDER / V0.2.0</text>
+</svg>

@@ -38,6 +38,7 @@
     "assets",
     "examples",
     "docs/screenshots",
+    "docs/assets",
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
