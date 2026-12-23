@@ -5,9 +5,9 @@
 **把多专家协作的纪律，装进宿主本体。** 专家名册、派发闸门、专家交接、记分牌、经验台账——规则不再是建议，而是会拦人、会落盘的机械动作。
 
 [![DSH Plugin](https://img.shields.io/badge/DSH-Plugin-0f766e.svg)](#兼容性)
-[![DSH through 0.2.1-rc.2](https://img.shields.io/badge/DSH-tested%20on%200.2.1--rc.2-2563eb.svg)](#兼容性)
-[![Node.js ≥22.19](https://img.shields.io/badge/Node.js-%E2%89%A522.19-339933.svg)](https://nodejs.org/)
-[![tests](https://img.shields.io/badge/tests-114%20passing-3fb950.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
+[![DSH through 0.3.0-rc.5](https://img.shields.io/badge/DSH-tested%20on%200.3.0--rc.5-2563eb.svg)](#兼容性)
+[![Node.js ≥24.22.3](https://img.shields.io/badge/Node.js-%E2%89%A524.22.3-339933.svg)](https://nodejs.org/)
+[![tests](https://img.shields.io/badge/tests-115%20passing-3fb950.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![ci](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml/badge.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -297,9 +297,9 @@ rm -rf ~/.dsh/profiles/<profile>/node_modules/@deepseek-ai/dsh-tools
 
 | 项 | 版本 |
 | --- | --- |
-| DeepSeek Harness | 已在 **0.2.1-rc.2 / 0.2.1-rc.3** 实测；`engines.dsh` 要求 `>=0.2.1-rc.2` |
-| Node.js | `>=22.19.0`（CI 用 22.22.3） |
-| 平台 | macOS 实测；Linux / Windows 已进 CI 矩阵（Windows 跑 lint → format → roster → examples → test → pack）；Windows 0.2.1-rc.3 桌面端现场（issue #1）修复后待报告者复验 |
+| DeepSeek Harness | 已在 **0.3.0-rc.5** 实测（macOS + Node 24.22.3）；`engines.dsh` 要求 `>=0.3.0-rc.5` |
+| Node.js | `^24.22.3 \|\| >=26.13.1`（CI 用 24.22.3） |
+| 平台 | macOS 实测挂载；Linux / Windows 已进 CI 矩阵（跑 lint → format → roster → examples → test → pack），未做宿主真机挂载 |
 
 > `engines.dsh` 没有上界：能过闸不等于已测试。宿主大版本升级后请重跑 `node scripts/check.mjs`，
 > 再用 `DSH_COMMANDER_TRACE=1` 做一次真机挂载确认。
@@ -325,7 +325,7 @@ dsh-commander/
 │   └── workspace.js    # 路径白名单 + 走宿主 fs 的读写（含 plans 目录列举）
 ├── assets/commander.md # 技能正文（末尾名册附录是生成物）
 ├── scripts/            # 名册生成、示例重生成、CLI、截图渲染、一条命令检查
-├── test/               # 114 个用例（node --test，含真机 fs 契约）
+├── test/               # 115 个用例（node --test，含真机 fs 契约）
 ├── examples/           # 可运行的批次与真实闸门输出
 ├── docs/screenshots/   # README 截图与其真实输出源文本
 ├── .github/            # CI、issue / PR 模板

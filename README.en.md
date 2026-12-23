@@ -5,9 +5,9 @@
 **Make multi-agent discipline part of the host, not a suggestion.** Expert roster, pre-dispatch gate, handover, scoreboard and ledger — rules that block, record and can be re-checked.
 
 [![DSH Plugin](https://img.shields.io/badge/DSH-Plugin-0f766e.svg)](#compatibility)
-[![DSH tested on 0.2.1-rc.2](https://img.shields.io/badge/DSH-tested%20on%200.2.1--rc.2-2563eb.svg)](#compatibility)
-[![Node.js ≥22.19](https://img.shields.io/badge/Node.js-%E2%89%A522.19-339933.svg)](https://nodejs.org/)
-[![tests](https://img.shields.io/badge/tests-114%20passing-3fb950.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
+[![DSH tested on 0.3.0-rc.5](https://img.shields.io/badge/DSH-tested%20on%200.3.0--rc.5-2563eb.svg)](#compatibility)
+[![Node.js ≥24.22.3](https://img.shields.io/badge/Node.js-%E2%89%A524.22.3-339933.svg)](https://nodejs.org/)
+[![tests](https://img.shields.io/badge/tests-115%20passing-3fb950.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![ci](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml/badge.svg)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -264,11 +264,11 @@ writes traces straight to stderr. Make sure your command has `2>&1 | grep dsh-co
 
 ## Compatibility
 
-| Item             | Version                                                                                                                                                                                        |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DeepSeek Harness | Tested on **0.2.1-rc.2**; `engines.dsh` requires `>=0.2.1-rc.2`                                                                                                                                |
-| Node.js          | `>=22.19.0` (CI runs 22.22.3)                                                                                                                                                                  |
-| Platform         | macOS tested; Linux and Windows covered by CI (Windows runs lint → format → roster → examples → test → pack); the Windows 0.2.1-rc.3 desktop report (issue #1) awaits reporter re-verification |
+| Item             | Version                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| DeepSeek Harness | Tested on **0.3.0-rc.5** (macOS + Node 24.22.3); `engines.dsh` requires `>=0.3.0-rc.5`                                           |
+| Node.js          | `^24.22.3 \|\| >=26.13.1` (CI runs 24.22.3)                                                                                      |
+| Platform         | macOS mount verified; Linux and Windows covered by CI (lint → format → roster → examples → test → pack), no host mount run there |
 
 > `engines.dsh` has no upper bound: passing the gate is not the same as being tested. After a host major
 > upgrade, re-run `node scripts/check.mjs` and confirm one real mount with `DSH_COMMANDER_TRACE=1`.

@@ -98,6 +98,6 @@ test('client inject entries are also declared as peers', () => {
 
 test('engines keep the host range open', () => {
 	const engines = readManifest().engines ?? {};
-	assert.equal(engines.node, '>=22.19.0');
+	assert.equal(engines.node, '^24.22.3 || >=26.13.1');
 	assert.ok(/^>=\s*\d/.test(engines.dsh ?? ''), `engines.dsh 必须是范围，当前是 ${engines.dsh}`);
 });

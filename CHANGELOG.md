@@ -3,7 +3,7 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [0.2.0] - 2026-12-23
 
 ### Added
 
@@ -35,6 +35,12 @@
 
 ### Changed
 
+- **同步升级到 DeepSeek Harness 0.3.0-rc.5**：`engines.dsh` 改为 `>=0.3.0-rc.5`，
+  `peerDependencies` 里的 `@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery` 与三个客户端包
+  全部对齐 0.3.0 线；`devDependencies` 升到 `dsh-tools@0.3.0-rc.5` / `schemastery@3.20.1`。
+  `engines.node` 跟随宿主改为 `^24.22.3 || >=26.13.1`，CI 用 Node 24.22.3。
+  真机（macOS + Node 24.22.3 + DSH 0.3.0-rc.5）挂载验证：三项挂载日志、五个工具、
+  `GET /ext/commander/state` 与 Web 客户端 bundle 均正常。
 - `commander_scoreboard` 的 `task` 不再全局必填：只有 `init` / `adjust` / `show` 需要，缺失时报明确中文错误。
 - **宿主提供的 `@deepseek-ai/*` 包改走 `peerDependencies`**（`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery`，
   外加三个 `dsh.client.inject` 客户端包标记 `optional`），`dependencies` 清空。修复 issue #1：
@@ -45,7 +51,7 @@
   五个实体目录，修复后一个都没有。
 - **CI 增加 `windows-latest` 矩阵**（与 `ubuntu-latest` 并列跑 lint → format → roster → examples → test → pack）：
   Windows 从「预期可用」变成有流水线证据；README 中英双语的平台行同步改写。
-- 文档数字与实测对齐：测试 114 个用例（原徽章 81、`AGENTS.md` 43、发布清单 71/71）、
+- 文档数字与实测对齐：测试 115 个用例（原徽章 81、`AGENTS.md` 43、发布清单 71/71）、
   常驻纪律段约 2.3k 字符（原 1.7k / 1.8k）、技能约 86.0k 字符（原 84.9k）。
 
 ### Fixed
@@ -60,8 +66,8 @@
   于是记分牌/台账/交接单的回执在 Windows 上换了形状（`test/plugin.test.mjs` 因此在 Windows CI 红）。
   新增 `posixDisplay()`，回执全部经它输出；补一条用字面反斜杠输入的跨平台单测，POSIX 上也守得住。
 
-首个可运行版本已就绪，尚未发布到 npm。发布前需要处理的事项见
-[RELEASE-CHECKLIST.md](./RELEASE-CHECKLIST.md)（包名占用、仓库地址）。
+`v0.2.0` 是本仓库首个 GitHub Release；npm 仍未发布。发布前检查项见
+[RELEASE-CHECKLIST.md](./RELEASE-CHECKLIST.md)（归档，记录 0.1.0-rc.1 时的包名与仓库地址问题）。
 
 ## [0.1.0-rc.1] - 2026-10-29
 
@@ -101,5 +107,6 @@
 - 名册与专家要求硬编码在 `lib/experts.js`，增删专家需要改代码并重跑 `scripts/render-roster.mjs`。
 - 插件不做消息投递：横向通信靠宿主的 agent team，插件只产出交接单与 `peers` 白名单校验。
 
-[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.1.0-rc.1...HEAD
+[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.0
 [0.1.0-rc.1]: https://github.com/coding-today/dsh-commander/releases/tag/v0.1.0-rc.1

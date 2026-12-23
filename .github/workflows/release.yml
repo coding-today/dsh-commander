@@ -1,0 +1,31 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Create GitHub Release from docs/release-notes/<tag>.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="docs/release-notes/${GITHUB_REF_NAME}.md"
+          if [ ! -f "$notes" ]; then
+            echo "::error::missing release notes file: $notes"
+            exit 1
+          fi
+          title="$(head -n 1 "$notes")"
+          title="${title#\# }"
+          gh release create "$GITHUB_REF_NAME" --title "$title" --notes-file "$notes" --verify-tag

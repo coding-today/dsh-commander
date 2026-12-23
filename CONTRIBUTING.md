@@ -4,9 +4,9 @@
 
 ## 开发环境
 
-- Node.js **≥ 22.19**（`node --test` 需要 22+）
+- Node.js **≥ 24.22.3**（或 ≥ 26.13.1，跟随宿主 DSH 0.3 的要求）
 - pnpm（`corepack enable pnpm` 或自行安装）
-- DeepSeek Harness **≥ 0.2.1-rc.2**（只有跑真机挂载验证才需要）
+- DeepSeek Harness **≥ 0.3.0-rc.5**（只有跑真机挂载验证才需要）
 
 ```bash
 git clone <repo> && cd dsh-commander
