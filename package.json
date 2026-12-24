@@ -87,7 +87,7 @@
     "multi-agent",
     "orchestration"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "二锅头不上头",
   "publishConfig": {
     "access": "public"

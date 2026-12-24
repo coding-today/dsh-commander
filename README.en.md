@@ -8,13 +8,13 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-3fb950?style=flat-square&labelColor=0b0f17)](https://nodejs.org/)
 [![CI](https://img.shields.io/github/actions/workflow/status/coding-today/dsh-commander/ci.yml?branch=main&style=flat-square&label=ci&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square&labelColor=0b0f17)](LICENSE)
+[![license](https://img.shields.io/badge/license-MITNC--1.0-e05d44?style=flat-square&labelColor=0b0f17)](LICENSE)
 
 [**English**](README.en.md) · [简体中文](README.md) · [Release notes](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
 
 </div>
 
-**DSH Commander is the multi-expert command layer for DeepSeek Harness.** It does not think for you and does not dispatch for you. It builds a gate before dispatch, evidence on every handoff, a scorecard after the work and a feedback loop into the next brief into the host itself — so collaboration across 19 experts is more than a verbal agreement buried in chat history.
+**DSH Commander is a multi-expert collaboration plugin for DeepSeek Harness.** It does not think for you or dispatch work for you. It gives the model a playbook with requirements for 19 experts and five tools: check a task book before dispatch, record handoffs, keep scores and produce an evolution card for the next round, and write down practices that worked. The plugin does not intercept dispatch and cannot force the model to follow a check result.
 
 **Jump to:** [Why a commander](#why-a-commander) · [The command loop](#a-command-loop-with-discipline) · [Quick start](#quick-start) · [The five tools](#the-five-tools) · [Expert roster](#expert-roster) · [Configuration](#configuration) · [FAQ](#faq)
 
@@ -22,41 +22,41 @@
 
 The most common failure in multi-agent work is not that the model is not smart enough. It is that **work dispatched with a vague brief cannot be accepted or rejected**. Instructions blur, experts improvise, and you end up with a pile of "done" that nobody can explain.
 
-| What gets said                                     | Without Commander                                                                   | With Commander                                                                                           |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| "Have an expert look at this PR."                  | The task lands in a shared pool; nobody claims it and you find out two hours later. | `D1_no_assignee` blocks it: name the assignee first.                                                     |
-| "Change the refund logic, tell me when it's done." | "Done" means whatever the expert felt like.                                         | `D2_no_acceptance` blocks it: a command plus expected output, or a file list.                            |
-| "Review the code he just wrote."                   | The reviewer has no upstream artifact and reviews thin air.                         | `D3_review_without_upstream` blocks it: point `dependsOn` at the upstream task.                          |
-| "Write it, then give it a look yourself."          | The same expert plays player and referee — which is no review.                      | `D4_self_review` blocks it: reviews need a different assignee.                                           |
-| "Run all of these at once."                        | Twelve subagents are dispatched at once and everything stalls.                      | `D5_over_concurrency` blocks it: the cap is the cap.                                                     |
-| "Let B pick up where A left off."                  | A's conclusion survives only as half-remembered hearsay.                            | `commander_handoff` writes it down: conclusion, evidence, open items, what the next expert must deliver. |
-| "Who did well this round?"                         | The verdict stays in chat; the next round starts from zero.                         | Scores are saved and every adjustment needs a reason. Lost points become next round's required reading.  |
+| What gets said                                     | Without a gate check                                                                | After a gate check                                                                                                                      |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| "Have an expert look at this PR."                  | The task lands in a shared pool; nobody claims it and you find out two hours later. | `D1_no_assignee` blocker: name the assignee first.                                                                                      |
+| "Change the refund logic, tell me when it's done." | "Done" means whatever the expert felt like.                                         | `D2_no_acceptance` blocker: a command plus expected output, or a file list.                                                             |
+| "Review the code he just wrote."                   | The reviewer has no upstream artifact and reviews thin air.                         | `D3_review_without_upstream` blocker: point `dependsOn` at the upstream task.                                                           |
+| "Write it, then give it a look yourself."          | The same expert plays player and referee — which is no review.                      | `D4_self_review` blocker: reviews need a different assignee.                                                                            |
+| "Run all of these at once."                        | Twelve subagents are dispatched at once and everything stalls.                      | `D5_over_concurrency` blocker: the cap is the cap.                                                                                      |
+| "Let B pick up where A left off."                  | A's conclusion survives only as half-remembered hearsay.                            | `commander_handoff` writes it down: conclusion, evidence or a missing-evidence reminder, open items, what the next expert must deliver. |
+| "Who did well this round?"                         | The verdict stays in chat; the next round starts from zero.                         | Scores are saved and every adjustment needs a reason. `evolve` turns lost points into an evolution card for the next task book.         |
 
-**Codes starting with D are blocking; W codes are warnings.** See [The five tools](#the-five-tools) for the full list.
+**D codes are blockers and W codes are warnings — in the result returned by `commander_dispatch_check`.** The plugin does not stop dispatch on its own; the caller is expected to clear blockers before dispatching. See [The five tools](#the-five-tools) for the full list.
 
 ## A command loop with discipline
 
 <img src="docs/assets/workflow-en.svg" alt="DSH Commander workflow: Brief → Gate → Handoff → Score → Evolve, back to the next Brief" width="100%">
 
-**This round's lost points become next round's required reading.** Scorecards, handoff notes and the lessons ledger all live in `.agent/plans/` — not in memory, in files.
+**`commander_scoreboard evolve` turns this round's lost points and recurrences into a next-round evolution card.** Scorecards, handoff notes and the lessons ledger default to `.agent/plans/`; the commander uses the card when writing the next task book — it is not memory-based.
 
 ## What's in the box
 
-Install it into a Web profile and restart DSH. Every session gains five things:
+Install it into a Web profile and restart DSH. By default every session gains five things:
 
-|     | What lands in DSH                | What it is                                                                                                                                                                                      |
-| --- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01  | **Always-on charter**            | Roughly 2.3k characters injected into the system prompt — think acceptance criteria before dispatch, check evidence before you accept the work. Present in every session, without being called. |
-| 02  | **The playbook**                 | The `commander` skill, roughly 86k characters: 19 experts, the seven-phase workflow and field lessons. Say "use the commander to split this" and it loads.                                      |
-| 03  | **19 experts with requirements** | Each one carries seven sections: when to summon, what you must provide, what they must return, acceptance criteria, forbidden moves, penalties and handoff.                                     |
-| 04  | **Five tools**                   | Dispatch gate, expert roster, expert handoff, scoreboard and lessons ledger. The suggestions become actions that block and leave records.                                                       |
-| 05  | **A sidebar panel**              | The Web right-hand tab "专家": what each expert is running, how long it has been quiet and the last message in its mailbox. Refreshed every 3 seconds.                                          |
+|     | What lands in DSH                | What it is                                                                                                                                                                                                         |
+| --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01  | **Always-on charter**            | Roughly 2.3k characters injected into the system prompt — think acceptance criteria before dispatch, check evidence before you accept the work. Enabled by default, present in every session without being called. |
+| 02  | **The playbook**                 | The `commander` skill, roughly 86k characters: 19 experts, the seven-phase workflow and field lessons. Say "use the commander to split this" and it loads.                                                         |
+| 03  | **19 experts with requirements** | Each one carries seven sections: when to summon, what you must provide, what they must return, acceptance criteria, forbidden moves, penalties and handoff.                                                        |
+| 04  | **Five tools**                   | Dispatch gate, expert roster, handoff notes, scorecard and lessons ledger. They check task books and write handoffs, scores and lessons to disk.                                                                   |
+| 05  | **A sidebar panel**              | The Web right-hand tab "专家": what each expert is running, how long it has been quiet and the last message in its mailbox. Refreshed every 3 seconds.                                                             |
 
 ## See it for yourself
 
 **Real terminal output — not a UI mock-up.**
 
-**Before dispatch, you actually get stopped.** Three blocking items, two warnings, and a concrete fix for each.
+**The gate check lists concrete problems and fixes.** The example shows three blockers and two warnings; these are check results, not an automatic block on dispatch.
 
 ![The dispatch gate blocks three items](docs/screenshots/gate-blocked.png)
 
@@ -71,7 +71,7 @@ Install it into a Web profile and restart DSH. Every session gains five things:
 
 ![Expert brief](docs/screenshots/expert-brief.png)
 
-**Self-check + real mount:** `node scripts/check.mjs` is all green; `DSH_COMMANDER_TRACE=1` prints three mount lines.
+**Self-check + real mount:** `node scripts/check.mjs` is all green; `DSH_COMMANDER_TRACE=1` prints mount and monitor-route logs (four lines with the defaults).
 
 ![Check and real mount](docs/screenshots/check-and-mount.png)
 
@@ -105,16 +105,19 @@ A `link:` install does not install the target's own dependencies, so run `pnpm i
 
 Restart DSH after installing — plugins mount at boot.
 
-### 2. Check the three lines before you start
+### 2. Check the mount log before you start
 
 ```bash
 DSH_COMMANDER_TRACE=1 dsh --profile web --no-open 2>&1 | grep dsh-commander
 # [dsh-commander] skill "commander" registered (86109 chars) from …/assets/commander.md
 # [dsh-commander] tools registered: commander_dispatch_check / commander_scoreboard / commander_ledger / commander_expert / commander_handoff
 # [dsh-commander] mounted (skill=true charter=true tools=true)
+# [dsh-commander] monitor route registered at /ext/commander/state
 ```
 
 Nothing there? Include `2>&1`: the plugin writes traces straight to stderr because the host filters `logger.info` during boot.
+
+The monitor-route line appears last when `monitor` is left at its default of `true`; it is absent when monitoring is off.
 
 ### 3. Say this to the session
 
@@ -175,11 +178,11 @@ Warning codes: `W1_no_files`, `W2_write_conflict`, `W3_no_dependencies`, `W4_no_
 
 ### `commander_handoff` — handoffs between experts
 
-`create` (write the note) ｜ `read` (fetch it). Parameters: `task`, `from`, `to` (roster slugs), `summary` (one-line conclusion; an empty value is rejected), `evidence` (checkable evidence), `openItems`, `asks` (extra requirements), `at`.
+`create` (write the note) ｜ `read` (fetch it). Parameters: `task`, `from`, `to` (roster slugs), `summary` (one-line conclusion; an empty value is rejected), `evidence` (checkable evidence; optional, but an empty list adds a missing-evidence reminder to the note), `openItems`, `asks` (extra requirements), `at`.
 Writes `.agent/plans/handoffs/<task>--<from>-to-<to>.md` and returns a **message body ready to paste into `send_message` / `agent_teams_send_message`** — delivery belongs to the host; the note owns the content and evidence.
 
 Add `deliver: true` + `toMember: "<teammate|captain>"` to skip the manual paste: the plugin calls the host's `agent_teams_send_message` and delivers the body into the recipient's inbox, with the receipt reporting `live / wake / mailbox / duplicate`.
-**`from` is assigned by the host from the caller's identity** — neither the plugin nor the model may sign as an expert; without a team the tool refuses with a clear message.
+`from` / `to` are slugs validated against the roster; that is not caller authentication, so the caller must fill them honestly. `deliver: true` depends on `agent_teams_send_message` being registered in the session; if it is not available, the tool returns an error.
 
 ### `commander_scoreboard` — the scorecard (captain + experts)
 
@@ -198,9 +201,9 @@ Writes `.agent/plans/<task>-expert-scoreboard.md`. Starts at 100; a single adjus
 **The scorecard is not a ledger** — the point is that next round's dispatch differs from last round's:
 
 - Scores do not add across tasks (each card starts at 100 independently); use the most recent card's current score plus the full history of reasons;
-- Every past lost point is copied verbatim into that expert's next task book under "penalties / forbidden moves"; the same reason recurring ≥ 2 times is marked `×N recurring`, and the commander must also record a failure in the ledger (fixing it is the commander's job, not just the expert's);
-- The same dispatch mistake by the commander recurring ≥ 2 times becomes a hard gate: `commander_dispatch_check` must run before dispatch;
-- Tiers are not advisory values: **≥90 normal dispatch ｜ 70–89 stricter acceptance ｜ 50–69 stricter + second review ｜ <50 downgraded to research/doc only**;
+- When writing the next task book, copy every past lost point verbatim into that expert's "penalties / forbidden moves"; the same reason recurring ≥ 2 times is marked `×N recurring`, and the commander should also record a failure in the ledger (fixing it is the commander's job, not just the expert's);
+- If the same dispatch mistake by the commander recurs ≥ 2 times, the evolution card calls it out and requires running `commander_dispatch_check` before dispatch; whether to follow it still rests with the commander;
+- Tiers guide dispatch decisions: **≥90 normal dispatch ｜ 70–89 stricter acceptance ｜ 50–69 stricter + second review ｜ <50 downgraded to research/doc only**;
 - Unreadable or unrelated files are skipped and reported; with no cards yet, the evolution card is still written.
 
 ### `commander_ledger` — the lessons ledger
@@ -222,7 +225,7 @@ curl -s http://127.0.0.1:<port>/ext/commander/state | jq .totals
 # { "workspaces": 1, "teams": 1, "members": 3, "working": 2 }
 ```
 
-`monitor: false` turns the whole thing off (no route, no panel). The panel shows only the host's team records: **it never invents progress** — if an expert really stalls, you see a stale timestamp, not a spinner.
+`monitor: false` only turns off the server route `/ext/commander/state`; the Web client still registers the "专家" tab, but it receives no data. The panel shows only the host's team records: **it never invents progress** — if an expert really stalls, you see a stale timestamp, not a spinner.
 
 ## Expert roster
 
@@ -246,18 +249,18 @@ To read one in full: `node scripts/commander-cli.mjs brief sec-auditor`.
 
 Set these in the profile's `cordis.patch.yml`:
 
-| Key                | Default               | Meaning                                                  |
-| ------------------ | --------------------- | -------------------------------------------------------- |
-| `skillName`        | `commander`           | Skill name to register                                   |
-| `registerSkill`    | `true`                | Register the playbook skill                              |
-| `promptSection`    | `true`                | Inject the always-on charter                             |
-| `promptOrder`      | `118`                 | Charter order (after 0, before the host PLAN_POLICY 500) |
-| `tools`            | `true`                | Register the five tools                                  |
-| `plansDir`         | `.agent/plans`        | Scorecard and ledger directory (workspace-relative)      |
-| `ledgerFile`       | `commander-ledger.md` | Ledger file name (no directories)                        |
-| `maxConcurrency`   | `8`                   | Concurrency cap shared by the charter and the gate       |
-| `skillDescription` | built in              | Skill description for the catalog                        |
-| `monitor`          | `true`                | Sidebar panel and the `/ext/commander/state` route       |
+| Key                | Default               | Meaning                                                                              |
+| ------------------ | --------------------- | ------------------------------------------------------------------------------------ |
+| `skillName`        | `commander`           | Skill name to register                                                               |
+| `registerSkill`    | `true`                | Register the playbook skill                                                          |
+| `promptSection`    | `true`                | Inject the always-on charter                                                         |
+| `promptOrder`      | `118`                 | Charter order (after 0, before the host PLAN_POLICY 500)                             |
+| `tools`            | `true`                | Register the five tools                                                              |
+| `plansDir`         | `.agent/plans`        | Scorecard and ledger directory (workspace-relative)                                  |
+| `ledgerFile`       | `commander-ledger.md` | Ledger file name (no directories)                                                    |
+| `maxConcurrency`   | `8`                   | Concurrency cap shared by the charter and the gate                                   |
+| `skillDescription` | built in              | Skill description for the catalog                                                    |
+| `monitor`          | `true`                | Registers the `/ext/commander/state` route (the Web "专家" tab is always registered) |
 
 `plansDir` / `ledgerFile` are allow-list validated: absolute paths, `~` and `..` are rejected, fall back to the defaults and emit a warning.
 All writes go through the host's `ctx.fs`, so **a read-only session cannot write** — that is deliberate; the tools never bypass session permissions.
@@ -266,8 +269,8 @@ All writes go through the host's `ctx.fs`, so **a read-only session cannot write
 
 - **Not an auto-dispatcher.** The gate answers "can this batch be dispatched"; the model still performs the dispatch.
 - **Does not decide for experts.** Requirements live in the roster; professional calls stay with the experts.
-- **Does not guarantee quality.** It guarantees "nothing is dispatched without acceptance criteria", not "dispatched work is correct".
-- **No network, no model calls.** It uses only the host's fs / teams capabilities to read, write and deliver; every write stays under `<plansDir>` (default `.agent/plans`) and never bypasses the session sandbox.
+- **Does not guarantee quality.** A check result can point out a blocker such as "no acceptance criteria", but whether to revise the task book or dispatch is still up to the model; it does not guarantee that dispatched work is correct.
+- **No network, no model calls.** Tools use the host's fs / teams capabilities to read, write and deliver; every write stays under `<plansDir>` (default `.agent/plans`) and tools never bypass a read-only session. The sidebar monitor only reads the local team state under `<workspace>/.agent-teams/`.
 
 ## FAQ
 
@@ -282,13 +285,13 @@ All writes go through the host's `ctx.fs`, so **a read-only session cannot write
 Precedence is `project > runtime > user`: a project-level skill of the same name overrides the one this plugin registers at runtime, which in turn overrides a `user` skill. To let this plugin's playbook win, do not ship a same-name skill in the project. Edit `lib/experts.js` and run `pnpm run roster` to change the roster.
 
 **5. How do experts talk to each other?**
-Delivery is a host capability (`send_message` / `agent_teams_send_message`); this plugin does not take over transport and never impersonates an expert. It owns the _discipline_ and the handoff content: a task must list `peers` to allow lateral contact (not in the roster → `D7_unknown_peer`), a handoff must produce a `commander_handoff` note (which can use `deliver: true` to go straight into a teammate's inbox), anything unlisted goes through the commander, and there is exactly one source of external conclusions.
+Delivery is a host capability (`send_message` / `agent_teams_send_message`); this plugin does not take over transport and does not authenticate callers. It sets out the _discipline_ and the handoff content: a task must list `peers` to allow lateral contact (not in the roster → `D7_unknown_peer`), cross-expert handoffs should produce a `commander_handoff` note (which can use `deliver: true` to go straight into a teammate's inbox), anything unlisted goes through the commander, and there is exactly one source of external conclusions. These are playbook rules; the tools do not block violations of communication policy.
 
 **6. What happens if I score in a read-only session?** The sandbox rejects the write and the tool returns an error. There is no write path that bypasses session permissions.
 
 **7. `brief` says it matches several experts.** Matching accepts a slug, full name or substring, but only a unique hit is returned. Fragments like `expert` match six — use the full slug.
 
-**8. `DSH_COMMANDER_TRACE=1` shows nothing?** The host filters `logger.info` during boot, so this plugin writes traces straight to stderr. Make sure your command includes `2>&1 | grep dsh-commander`.
+**8. `DSH_COMMANDER_TRACE=1` shows no log?** The host filters `logger.info` during boot, so this plugin writes traces straight to stderr. Make sure your command includes `2>&1 | grep dsh-commander`.
 
 **9. How do I add my own expert?** Add one entry in `lib/experts.js` (seven sections, penalty scale `-15/-20/-25/-40`) → `pnpm run roster` → `pnpm test` → restart. The gate recognises the new slug automatically.
 
@@ -345,7 +348,7 @@ dsh-commander/
 
 ```bash
 pnpm install
-pnpm run check       # lint → format → roster → examples → test (same command CI runs)
+pnpm run check       # lint → format → roster → examples → test (CI also runs npm pack --dry-run)
 pnpm run roster      # regenerate the roster appendix after editing lib/experts.js
 pnpm run screenshots # re-render images after editing docs/screenshots/src/*.txt
 ```
@@ -358,4 +361,4 @@ Issues and PRs are welcome. Before touching code, read [CONTRIBUTING.md](./CONTR
 
 ## License
 
-[MIT](./LICENSE) © 2026 二锅头不上头
+[MITNC-1.0 (MIT + NO CLAUDE)](./LICENSE) © 2026 二锅头不上头

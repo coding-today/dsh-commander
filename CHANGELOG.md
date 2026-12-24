@@ -3,6 +3,18 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Changed
+
+- **README 收紧表述**：明确 `commander_dispatch_check` 返回的是检查结果、不会自动拦截派发；
+  `commander_handoff` 的 `from` 只按名册校验，不是身份认证；`evidence` 留空不会拒绝，
+  交接单会写入缺失提醒；`monitor: false` 只关闭服务端路由，Web 端「专家」标签仍会注册；
+  默认挂载日志包含监控路由那一行。英文 README 同步，并重渲染挂载截图。
+- **许可证改为 MIT + NO CLAUDE（MITNC-1.0）**：`LICENSE` 改用 the-shop/mitnc 的
+  `LicenseRef-MITNC-1.0` 文本，版权人保留本项目作者；`package.json` 使用
+  `SEE LICENSE IN LICENSE`，README 徽章与贡献条款同步更新。
+
 ## [0.2.1] - 2026-12-24
 
 ### Changed

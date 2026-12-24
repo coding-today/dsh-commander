@@ -8,13 +8,13 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-3fb950?style=flat-square&labelColor=0b0f17)](https://nodejs.org/)
 [![CI](https://img.shields.io/github/actions/workflow/status/coding-today/dsh-commander/ci.yml?branch=main&style=flat-square&label=ci&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square&labelColor=0b0f17)](LICENSE)
+[![license](https://img.shields.io/badge/license-MITNC--1.0-e05d44?style=flat-square&labelColor=0b0f17)](LICENSE)
 
 [**简体中文**](README.md) · [English](README.en.md) · [发布说明](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
 
 </div>
 
-**DSH Commander 是给 DeepSeek Harness 的多专家指挥部。** 它不替你思考，也不自动派活；它把「派活前有闸门、交棒有证据、收工有记分、下一轮会进化」装进宿主本体，让 19 位专家的协作不再停留在聊天记录里的口头约定。
+**DSH Commander 是 DeepSeek Harness 的多专家协作插件。** 它不替你思考，也不会自动派活；它给模型一份带 19 位专家要求的作战手册和五个工具：派发前检查任务书，交接时留下记录，收尾时记分并生成下一轮的进化卡，把有效经验写进台账。插件不会拦截宿主的派发，也不能强制模型采纳检查结果。
 
 **快速导航**：[为什么需要指挥官](#为什么需要指挥官) · [工作流](#一条有纪律的指挥链) · [三分钟上手](#三分钟上手) · [五个工具](#五个工具) · [专家名册](#专家名册) · [配置](#配置) · [常见问题](#常见问题)
 
@@ -22,41 +22,41 @@
 
 多智能体协作最常见的失败，不是模型不够聪明，而是**派出去的活没法验收**。指令一模糊，专家们各自发挥，最后你收到一堆「已完成」，却没人能说清完成了什么。
 
-| 你随口一说 | 没有 Commander | 有了 Commander |
+| 你随口一说 | 没有检查时 | 跑过闸门检查后 |
 | --- | --- | --- |
-| 「让某位专家看看这个 PR」 | 任务落进共享池，两小时后才发现没人认领 | `D1_no_assignee` 当场拦下：先写 assignee |
-| 「改一下退款逻辑，做完告诉我」 | 什么叫「做完」全靠感觉 | `D2_no_acceptance` 拦下：要命令 + 期望输出，或文件清单 |
-| 「审查一下他刚写的代码」 | 审查者不知道审谁，只能空对空 | `D3_review_without_upstream` 拦下：用 `dependsOn` 指向上游 |
-| 「你先写，写完自己看看」 | 既当选手又当裁判，等于没审 | `D4_self_review` 拦下：审查必须换人 |
-| 「这些活一起上」 | 一次派满 12 个子智能体，全部堵死 | `D5_over_concurrency` 拦下：超过并发上限 |
-| 「让 B 接着 A 的活」 | A 的结论只剩一句口头转述 | `commander_handoff` 落盘：结论、证据、未决项、下一棒要求 |
-| 「这轮谁做得好？」 | 评价停在聊天里，下次从零开始 | 记分牌落盘，加减分必须写理由；失分项写回下一轮任务书 |
+| 「让某位专家看看这个 PR」 | 任务落进共享池，两小时后才发现没人认领 | `D1_no_assignee` 阻断项：先写 assignee |
+| 「改一下退款逻辑，做完告诉我」 | 什么叫「做完」全靠感觉 | `D2_no_acceptance` 阻断项：要命令 + 期望输出，或文件清单 |
+| 「审查一下他刚写的代码」 | 审查者不知道审谁，只能空对空 | `D3_review_without_upstream` 阻断项：用 `dependsOn` 指向上游 |
+| 「你先写，写完自己看看」 | 既当选手又当裁判，等于没审 | `D4_self_review` 阻断项：审查必须换人 |
+| 「这些活一起上」 | 一次派满 12 个子智能体，全部堵死 | `D5_over_concurrency` 阻断项：超过并发上限 |
+| 「让 B 接着 A 的活」 | A 的结论只剩一句口头转述 | `commander_handoff` 落盘：结论、证据或缺失提醒、未决项、下一棒要求 |
+| 「这轮谁做得好？」 | 评价停在聊天里，下次从零开始 | 记分牌落盘，加减分必须写理由；`evolve` 把失分项整理进进化卡，供下一轮任务书引用 |
 
-**D 开头是阻断，W 开头只是提醒。** 完整清单在[五个工具](#五个工具)。
+**D 开头的是阻断项，W 开头的是提醒项。** 它们都只是 `commander_dispatch_check` 的检查结果——插件不会自动拦截派发，调用方应先清零阻断项再派活。完整清单在[五个工具](#五个工具)。
 
 ## 一条有纪律的指挥链
 
 <img src="docs/assets/workflow.svg" alt="DSH Commander 工作流：Brief → Gate → Handoff → Score → Evolve，再回到下一轮 Brief" width="100%">
 
-**这一轮的失分，会变成下一轮任务书的必写项。** 记分牌、交接单与经验台账都落在 `.agent/plans/`——不靠记性，靠文件。
+**`commander_scoreboard evolve` 会把这一轮的失分与复发项整理进下一轮要看的进化卡。** 记分牌、交接单与经验台账默认都在 `.agent/plans/`——下一轮任务书由指挥官照卡来写，不靠记性。
 
 ## 盒子里有什么
 
-装进 Web profile，重启 DSH。每个会话会多出五样东西：
+装进 Web profile，重启 DSH。默认每个会话会多出五样东西：
 
 |     | 装进 DSH 的               | 是什么                                                                                                                                                       |
 | --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01  | **常驻纪律**              | 约 2.3k 字符注入 system prompt——派活前先想验收，交活时先看证据。每个会话都在场，不等谁想起。                                                                |
+| 01  | **常驻纪律**              | 约 2.3k 字符注入 system prompt——派活前先想验收，交活时先看证据。默认启用时每个会话都在场，不等谁想起。                                                      |
 | 02  | **作战手册**              | `commander` 技能，约 86k 字符：19 位专家名册、7 阶段工作流、实战踩过的坑。说一句「用指挥官拆一下」就能加载。                                                 |
 | 03  | **19 位带要求的专家**     | 每位都有七节要求：何时召唤、必须给到什么、必须交回、验收判据、禁止动作、扣分项、交接。                                                                      |
-| 04  | **五个工具**              | 派发闸门、专家名册、专家交接、记分牌、经验台账。让建议变成会拦人、会落盘的动作。                                                                            |
+| 04  | **五个工具**              | 派发闸门、专家名册、专家交接、记分牌、经验台账。检查任务书，并把交接、评分与经验写到磁盘。                                                                  |
 | 05  | **一块侧边栏面板**        | Web 右侧栏「专家」：每位专家此刻在跑什么、多久没动、收件箱最后一条消息，3 秒一刷。                                                                          |
 
 ## 眼见为实
 
 **终端里的真实输出，不是 UI 概念图。**
 
-**派发前，真的会被拦下来。** 三条阻断 + 两条提醒，每一条都告诉你该怎么改。
+**闸门检查会列出具体问题与改法。** 示例输出有三条阻断项、两条提醒项；这是检查结果，不会自动阻止派发。
 
 ![派发闸门拦下三条阻断](docs/screenshots/gate-blocked.png)
 
@@ -71,7 +71,7 @@
 
 ![专家派遣要求](docs/screenshots/expert-brief.png)
 
-**自带检查 + 真机挂载证据**：`node scripts/check.mjs` 全绿；`DSH_COMMANDER_TRACE=1` 打印三行挂载日志。
+**自带检查 + 真机挂载证据**：`node scripts/check.mjs` 全绿；`DSH_COMMANDER_TRACE=1` 打印的挂载与监控路由日志（默认配置下四行）。
 
 ![检查与真机挂载](docs/screenshots/check-and-mount.png)
 
@@ -105,16 +105,19 @@ dsh plugin --profile web add "$PWD"
 
 装完重启 DSH——插件在启动时挂载。
 
-### 2. 体检：看到这三行再开始
+### 2. 体检：看到挂载日志再开始
 
 ```bash
 DSH_COMMANDER_TRACE=1 dsh --profile web --no-open 2>&1 | grep dsh-commander
 # [dsh-commander] skill "commander" registered (86109 chars) from …/assets/commander.md
 # [dsh-commander] tools registered: commander_dispatch_check / commander_scoreboard / commander_ledger / commander_expert / commander_handoff
 # [dsh-commander] mounted (skill=true charter=true tools=true)
+# [dsh-commander] monitor route registered at /ext/commander/state
 ```
 
 看不到？把 `2>&1` 带上：插件把追踪写到 stderr，因为宿主启动阶段会过滤 `logger.info`。
+
+`monitor` 使用默认的 `true` 时，最后才会出现监控路由那一行；把它关掉后，这行不出现。
 
 ### 3. 对会话说一句
 
@@ -177,11 +180,11 @@ node scripts/commander-cli.mjs experts quality
 
 `create`（写交接单）｜`read`（取回）。
 
-参数：`task`、`from`、`to`（名册 slug）、`summary`（一句话结论，空着会被拒）、`evidence`（可复核证据）、`openItems`（未决项）、`asks`（额外要求）、`at`。
+参数：`task`、`from`、`to`（名册 slug）、`summary`（一句话结论，空着会被拒）、`evidence`（可复核证据；留空不拒绝，但交接单会写入缺失提醒）、`openItems`（未决项）、`asks`（额外要求）、`at`。
 落盘 `.agent/plans/handoffs/<task>--<from>-to-<to>.md`，并直接输出**可粘贴进 `send_message` / `agent_teams_send_message` 的消息正文**——投递归宿主，交接内容与证据归这张单子。
 
 加 `deliver: true` + `toMember: "<团队成员名|captain>"` 可以免去手工粘贴：插件调用宿主的 `agent_teams_send_message` 把正文直接投进对方收件箱，回执给出 `live / wake / mailbox / duplicate`。
-**`from` 由宿主按调用者身份认定**，插件与模型都不能冒充专家署名；会话里没有团队时工具会明确拒绝。
+`from` / `to` 只是经名册校验的 slug，不构成身份认证，请由调用方如实填写。`deliver: true` 依赖会话里已注册的 `agent_teams_send_message`；没有这个工具时会返回错误。
 
 ### `commander_scoreboard` — 记分牌（指挥官 + 专家）
 
@@ -200,9 +203,9 @@ node scripts/commander-cli.mjs experts quality
 **记分牌不是账本**——目的是让下一轮派发与上一轮不同：
 
 - 分数不跨任务相加（每张牌独立从 100 起）；取「最近一张牌的当前分」+ 完整理由历史；
-- 每条历史失分原样写进该专家下一份任务书的「扣分项 / 禁止动作」；同一理由复发 ≥ 2 次标 `×N 复发`，指挥官同时要在台账记一条 failure（纠正是指挥官的责任，不只是专家的）；
-- 指挥官同一派发错误复发 ≥ 2 次会升为硬闸门：派发前必跑 `commander_dispatch_check`；
-- 档位不是参考值：**≥90 正常派发｜70–89 加严验收｜50–69 加严 + 二次复核｜<50 降级只派 research·doc**；
+- 下一轮写任务书时，应把每条历史失分原样抄进该专家的「扣分项 / 禁止动作」；同一理由复发 ≥ 2 次会标 `×N 复发`，指挥官也应同时在台账记一条 failure（纠正是指挥官的责任，不只是专家的）；
+- 指挥官同一派发错误复发 ≥ 2 次时，进化卡会标出，并要求派发前先跑 `commander_dispatch_check`；是否照做仍取决于指挥官；
+- 档位用于决定派活策略：**≥90 正常派发｜70–89 加严验收｜50–69 加严 + 二次复核｜<50 降级只派 research·doc**；
 - 坏文件、非记分牌文件只跳过并上报；还没有任何牌时也照样写卡。
 
 ### `commander_ledger` — 经验台账
@@ -224,7 +227,7 @@ curl -s http://127.0.0.1:<port>/ext/commander/state | jq .totals
 # { "workspaces": 1, "teams": 1, "members": 3, "working": 2 }
 ```
 
-`monitor: false` 可以整块关掉（不注册路由，也不加载面板）。面板只显示宿主的团队记录：**它不会伪造进度**——专家真的不动，你看到的就是越来越旧的时间戳。
+`monitor: false` 只关闭服务端的 `/ext/commander/state` 路由；Web 客户端仍会注册「专家」标签，但拿不到数据。面板只显示宿主的团队记录：**它不会伪造进度**——专家真的不动，你看到的就是越来越旧的时间戳。
 
 ## 专家名册
 
@@ -259,7 +262,7 @@ curl -s http://127.0.0.1:<port>/ext/commander/state | jq .totals
 | `ledgerFile`      | `commander-ledger.md`  | 台账文件名（不能带目录）                                      |
 | `maxConcurrency`  | `8`                    | 纪律段与闸门共用的并发上限                                    |
 | `skillDescription` | 内置                   | 技能的市场描述                                                |
-| `monitor`         | `true`                 | 是否提供侧边栏面板与 `/ext/commander/state` 路由              |
+| `monitor`         | `true`                 | 是否注册 `/ext/commander/state` 路由（Web 客户端的「专家」标签始终注册） |
 
 `plansDir` / `ledgerFile` 会过白名单校验：绝对路径、`~`、`..` 一律拒绝并回退默认值（同时打一条 warn）。
 所有写入都走宿主 `ctx.fs`，**只读会话写不进去**——这是有意的边界，工具不绕过会话权限。
@@ -268,8 +271,8 @@ curl -s http://127.0.0.1:<port>/ext/commander/state | jq .totals
 
 - **不自动派活**：闸门只判断「这批活能不能派」，派发动作仍由模型执行。
 - **不替专家做判断**：要求写在名册里，专业结论留给专家。
-- **不保证质量**：它保证「没有验收标准就派不出去」，不保证「派出去一定对」。
-- **不联网、不调用模型**：只通过宿主提供的 fs / teams 能力读写与投递；所有写入落在 `<plansDir>`（默认 `.agent/plans`），不绕过会话沙箱。
+- **不保证质量**：检查结果只会指出「没有验收标准」等阻断项，是否修改任务书、是否派发仍由模型决定；它不保证「派出去一定对」。
+- **不联网、不调用模型**：工具通过宿主提供的 fs / teams 能力读写与投递，写入都落在 `<plansDir>`（默认 `.agent/plans`），不绕过只读会话；侧边栏监控只读本机 `<workspace>/.agent-teams/` 的团队状态。
 
 ## 常见问题
 
@@ -283,13 +286,13 @@ curl -s http://127.0.0.1:<port>/ext/commander/state | jq .totals
 **4. 项目里也有一个同名 `commander` 技能，谁生效？**
 技能优先级是 `project > runtime > user`：项目级同名技能盖住插件注册的 runtime 技能，反过来盖住 `user` 目录。要让插件这份手册说了算，就别在项目里放同名技能。改名册请改 `lib/experts.js` 后跑 `pnpm run roster`。
 
-**5. 专家之间怎么互相通信？** 消息投递是宿主的能力（`send_message` / `agent_teams_send_message`），本插件不接管传输、也不冒充任何专家。它管的是**通信纪律 + 交接内容**：任务书里写 `peers` 才允许横向联系（不在名册 → `D7_unknown_peer`），交接必须产出 `commander_handoff` 单据（可 `deliver:true` 直投），未列名的一律经指挥官转达，对外结论只有一个来源。
+**5. 专家之间怎么互相通信？** 消息投递是宿主的能力（`send_message` / `agent_teams_send_message`），本插件不接管传输，也不做身份认证。它约定的是**通信纪律 + 交接内容**：任务书里写 `peers` 才是被允许的横向联系对象（不在名册 → `D7_unknown_peer`），跨专家交接应产出一张 `commander_handoff` 单据（可 `deliver:true` 直投），未列名的经指挥官转达，对外结论只有一个来源。这些是技能里的纪律要求，工具不会拦截违规通信。
 
 **6. 只读会话里记账会怎样？** 会被沙箱拒绝并返回错误。工具不提供绕过会话权限的写盘路径。
 
 **7. `brief` 说「对应多位专家」怎么办？** 匹配支持 slug / 全名 / 子串，但只在唯一命中时返回结果；`expert` 这种碎片会命中 6 位，请写完整 slug。
 
-**8. 设了 `DSH_COMMANDER_TRACE=1` 却看不到那三行？** 宿主在启动阶段会过滤 `logger.info`，所以本插件把追踪直接写 stderr；确认命令带了 `2>&1 | grep dsh-commander`。
+**8. 设了 `DSH_COMMANDER_TRACE=1` 却看不到日志？** 宿主在启动阶段会过滤 `logger.info`，所以本插件把追踪直接写 stderr；确认命令带了 `2>&1 | grep dsh-commander`。
 
 **9. 怎么加一位自己的专家？** 在 `lib/experts.js` 增一条（七节要求 + 扣分标尺 `-15/-20/-25/-40`）→ `pnpm run roster` → `pnpm test` → 重启。闸门会自动认这个新 slug。
 
@@ -346,7 +349,7 @@ dsh-commander/
 
 ```bash
 pnpm install
-pnpm run check      # lint → format → roster → examples → test（CI 跑同一条）
+pnpm run check      # lint → format → roster → examples → test（CI 还会额外跑 npm pack --dry-run）
 pnpm run roster     # 改完 lib/experts.js 后重生成技能里的名册附录
 pnpm run screenshots # 改完 docs/screenshots/src/*.txt 后重渲染截图
 ```
@@ -359,4 +362,4 @@ pnpm run screenshots # 改完 docs/screenshots/src/*.txt 后重渲染截图
 
 ## 许可证
 
-[MIT](./LICENSE) © 2026 二锅头不上头
+[MITNC-1.0（MIT + NO CLAUDE）](./LICENSE) © 2026 二锅头不上头

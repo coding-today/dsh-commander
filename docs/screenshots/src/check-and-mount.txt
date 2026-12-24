@@ -11,3 +11,4 @@ $ DSH_COMMANDER_TRACE=1 dsh --profile web --no-open
 [dsh-commander] skill "commander" registered (86109 chars) from …/assets/commander.md
 [dsh-commander] tools registered: commander_dispatch_check / commander_scoreboard / commander_ledger / commander_expert / commander_handoff
 [dsh-commander] mounted (skill=true charter=true tools=true)
+[dsh-commander] monitor route registered at /ext/commander/state

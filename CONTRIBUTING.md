@@ -75,4 +75,4 @@ test(dispatch): 覆盖越界依赖序号
 
 ## 许可
 
-贡献即同意以 [MIT](LICENSE) 许可发布。
+贡献即同意以 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) 许可发布。
