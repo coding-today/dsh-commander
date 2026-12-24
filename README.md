@@ -3,13 +3,14 @@
 <img src="docs/assets/hero.svg" alt="DSH Commander — 给 DeepSeek Harness 的多专家指挥部" width="100%">
 
 [![release](https://img.shields.io/github/v/release/coding-today/dsh-commander?style=flat-square&label=release&labelColor=0b0f17&color=f59e0b)](https://github.com/coding-today/dsh-commander/releases)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.5-2dd4bf?style=flat-square&labelColor=0b0f17)](#兼容性)
+[![npm](https://img.shields.io/npm/v/@coding-today/dsh-commander?style=flat-square&label=npm&labelColor=0b0f17&color=cb3837)](https://www.npmjs.com/package/@coding-today/dsh-commander)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.5%20%7C%200.4.0--alpha.1-2dd4bf?style=flat-square&labelColor=0b0f17)](#兼容性)
 [![Node.js](https://img.shields.io/badge/Node.js-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-3fb950?style=flat-square&labelColor=0b0f17)](https://nodejs.org/)
 [![CI](https://img.shields.io/github/actions/workflow/status/coding-today/dsh-commander/ci.yml?branch=main&style=flat-square&label=ci&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square&labelColor=0b0f17)](LICENSE)
 
-[**简体中文**](README.md) · [English](README.en.md) · [发布说明](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.0)
+[**简体中文**](README.md) · [English](README.en.md) · [发布说明](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
 
 </div>
 
@@ -83,10 +84,10 @@
 ### 1. 装进 Web profile
 
 ```bash
-dsh plugin --profile web add github:coding-today/dsh-commander#v0.2.0
+dsh plugin --profile web add @coding-today/dsh-commander@0.2.1
 ```
 
-需要 **DeepSeek Harness `>=0.3.0-rc.5`** 和 **Node.js `^24.22.3 || >=26.13.1`**。
+需要 **DeepSeek Harness `>=0.3.0-rc.5 || >=0.4.0-alpha.1`** 和 **Node.js `^24.22.3 || >=26.13.1`**。
 
 <details>
 <summary>从本地 checkout 安装 / 参与开发</summary>
@@ -301,13 +302,13 @@ rm -rf ~/.dsh/profiles/<profile>/node_modules/@deepseek-ai/dsh-tools
 # 方案二：用崩溃弹窗第三个按钮「Disable third-party plugins, back up profile patch, and restart」
 ```
 
-然后升级到 `v0.2.0`（`dsh plugin --profile web add github:coding-today/dsh-commander#v0.2.0`）并重启。`test/package.test.mjs` 会拦住任何把 `@deepseek-ai/*` 写回 `dependencies` 的改动。
+然后升级到 `v0.2.1`（`dsh plugin --profile web add @coding-today/dsh-commander@0.2.1`）并重启。`test/package.test.mjs` 会拦住任何把 `@deepseek-ai/*` 写回 `dependencies` 的改动。
 
 ## 兼容性
 
 | 项 | 版本 |
 | --- | --- |
-| DeepSeek Harness | 已在 **0.3.0-rc.5** 实测（macOS + Node 24.22.3）；`engines.dsh` 要求 `>=0.3.0-rc.5` |
+| DeepSeek Harness | 已在 **0.3.0-rc.5** 与 **0.4.0-alpha.1** 实测（macOS + Node 24.22.3 / 24.24.0）；`engines.dsh` 要求 `>=0.3.0-rc.5 \|\| >=0.4.0-alpha.1` |
 | Node.js | `^24.22.3 \|\| >=26.13.1`（CI 用 24.22.3） |
 | 平台 | macOS 实测挂载；Linux / Windows 已进 CI 矩阵（跑 lint → format → roster → examples → test → pack），未做宿主真机挂载 |
 

@@ -18,7 +18,7 @@
 
 - insert:
     - id: dsh-commander
-      name: 'dsh-commander'
+      name: '@coding-today/dsh-commander'
       config:
         skillName: commander
         registerSkill: true

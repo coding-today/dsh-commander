@@ -3,6 +3,26 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] - 2026-12-24
+
+### Changed
+
+- **npm 包名改为 `@coding-today/dsh-commander`**：`dsh-commander` 已被 npm 上无关的同名包占用；
+  插件的 Cordis 名称与错误前缀仍保持 `dsh-commander`，`cordis.patch.yml` 的插件行 `name`
+  指向新的 scoped 包名，`publishConfig` 去掉 `next` 标签，首次发布默认走 `latest`。
+- **兼容 DeepSeek Harness 0.4.0-alpha.1**：`engines.dsh` 扩为 `>=0.3.0-rc.5 || >=0.4.0-alpha.1`；
+  `@deepseek-ai/dsh-tools` 与三个 Web 客户端包同步支持 0.3 / 0.4 两条线
+  （`^0.3.0-rc.5 || ^0.4.0-alpha.1`），`@deepseek-ai/schemastery` 扩为
+  `^3.20.1 || ^3.20.2-alpha.3`；`devDependencies` 升到 `dsh-tools@0.4.0-alpha.1` /
+  `schemastery@3.20.2-alpha.3`，锁文件按 0.4 线重新解析。
+  宿主沿用 `defineTool` + `ctx.tools.register`、`dsh.client.inject` 与
+  `sidebarRightTabs` 插槽，业务代码无需改动。真机（macOS + Node 24.24.0 + DSH
+  0.4.0-alpha.1）挂载验证：三项挂载日志、五个工具、侧边栏路由
+  `GET /ext/commander/state` 与 Web 客户端 bundle 均正常。
+- **npm 首发**：`@coding-today/dsh-commander@0.2.1` 已发布到 npm（2026-12-24）；
+  README 增加 npm 徽章，安装与升级命令统一改为 scoped 包。旧的 `dsh-commander`
+  是 npm 上无关的同名包，不要安装。
+
 ## [0.2.0] - 2026-12-23
 
 ### Added
@@ -66,7 +86,7 @@
   于是记分牌/台账/交接单的回执在 Windows 上换了形状（`test/plugin.test.mjs` 因此在 Windows CI 红）。
   新增 `posixDisplay()`，回执全部经它输出；补一条用字面反斜杠输入的跨平台单测，POSIX 上也守得住。
 
-`v0.2.0` 是本仓库首个 GitHub Release；npm 仍未发布。发布前检查项见
+`v0.2.0` 是本仓库首个 GitHub Release（当时 npm 尚未发布；npm 发布从 `0.2.1` 开始）。发布前检查项见
 [RELEASE-CHECKLIST.md](./RELEASE-CHECKLIST.md)（归档，记录 0.1.0-rc.1 时的包名与仓库地址问题）。
 
 ## [0.1.0-rc.1] - 2026-10-29
@@ -107,6 +127,7 @@
 - 名册与专家要求硬编码在 `lib/experts.js`，增删专家需要改代码并重跑 `scripts/render-roster.mjs`。
 - 插件不做消息投递：横向通信靠宿主的 agent team，插件只产出交接单与 `peers` 白名单校验。
 
-[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1
 [0.2.0]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.0
 [0.1.0-rc.1]: https://github.com/coding-today/dsh-commander/releases/tag/v0.1.0-rc.1

@@ -3,13 +3,14 @@
 <img src="docs/assets/hero-en.svg" alt="DSH Commander — a multi-expert command layer for DeepSeek Harness" width="100%">
 
 [![release](https://img.shields.io/github/v/release/coding-today/dsh-commander?style=flat-square&label=release&labelColor=0b0f17&color=f59e0b)](https://github.com/coding-today/dsh-commander/releases)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.5-2dd4bf?style=flat-square&labelColor=0b0f17)](#compatibility)
+[![npm](https://img.shields.io/npm/v/@coding-today/dsh-commander?style=flat-square&label=npm&labelColor=0b0f17&color=cb3837)](https://www.npmjs.com/package/@coding-today/dsh-commander)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.5%20%7C%200.4.0--alpha.1-2dd4bf?style=flat-square&labelColor=0b0f17)](#compatibility)
 [![Node.js](https://img.shields.io/badge/Node.js-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-3fb950?style=flat-square&labelColor=0b0f17)](https://nodejs.org/)
 [![CI](https://img.shields.io/github/actions/workflow/status/coding-today/dsh-commander/ci.yml?branch=main&style=flat-square&label=ci&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square&labelColor=0b0f17)](LICENSE)
 
-[**English**](README.en.md) · [简体中文](README.md) · [Release notes](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.0)
+[**English**](README.en.md) · [简体中文](README.md) · [Release notes](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
 
 </div>
 
@@ -83,10 +84,10 @@ Install it into a Web profile and restart DSH. Every session gains five things:
 ### 1. Install into the Web profile
 
 ```bash
-dsh plugin --profile web add github:coding-today/dsh-commander#v0.2.0
+dsh plugin --profile web add @coding-today/dsh-commander@0.2.1
 ```
 
-Requires **DeepSeek Harness `>=0.3.0-rc.5`** and **Node.js `^24.22.3 || >=26.13.1`**.
+Requires **DeepSeek Harness `>=0.3.0-rc.5 || >=0.4.0-alpha.1`** and **Node.js `^24.22.3 || >=26.13.1`**.
 
 <details>
 <summary>Install from a local checkout / for development</summary>
@@ -300,15 +301,15 @@ rm -rf ~/.dsh/profiles/<profile>/node_modules/@deepseek-ai/dsh-tools
 # Option 2: use the third button in the crash dialog: "Disable third-party plugins, back up profile patch, and restart"
 ```
 
-Then upgrade to `v0.2.0` (`dsh plugin --profile web add github:coding-today/dsh-commander#v0.2.0`) and restart. `test/package.test.mjs` blocks any change that puts `@deepseek-ai/*` back into `dependencies`.
+Then upgrade to `v0.2.1` (`dsh plugin --profile web add @coding-today/dsh-commander@0.2.1`) and restart. `test/package.test.mjs` blocks any change that puts `@deepseek-ai/*` back into `dependencies`.
 
 ## Compatibility
 
-| Item             | Version                                                                                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| DeepSeek Harness | Tested on **0.3.0-rc.5** (macOS + Node 24.22.3); `engines.dsh` requires `>=0.3.0-rc.5`                                                    |
-| Node.js          | `^24.22.3 \|\| >=26.13.1` (CI runs 24.22.3)                                                                                               |
-| Platform         | macOS mount verified; Linux and Windows are covered by CI (lint → format → roster → examples → test → pack), with no host mount run there |
+| Item             | Version                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| DeepSeek Harness | Tested on **0.3.0-rc.5** and **0.4.0-alpha.1** (macOS + Node 24.22.3 / 24.24.0); `engines.dsh` requires `>=0.3.0-rc.5 \|\| >=0.4.0-alpha.1` |
+| Node.js          | `^24.22.3 \|\| >=26.13.1` (CI runs 24.22.3)                                                                                                 |
+| Platform         | macOS mount verified; Linux and Windows are covered by CI (lint → format → roster → examples → test → pack), with no host mount run there   |
 
 > `engines.dsh` has no upper bound: passing the gate is not the same as being tested. After a host major upgrade, re-run `node scripts/check.mjs` and confirm one real mount with `DSH_COMMANDER_TRACE=1`.
 >

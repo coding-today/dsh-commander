@@ -12,7 +12,7 @@ body:
     attributes:
       label: Versions
       description: DSH 版本、Node 版本、插件版本（`dsh --version` / `node -v` / 插件 `package.json`）
-      placeholder: 'dsh 0.3.0-rc.5, node v24.22.3, dsh-commander 0.2.0'
+      placeholder: 'dsh 0.4.0-alpha.1, node v24.24.0, @coding-today/dsh-commander 0.2.1'
     validations:
       required: true
   - type: textarea
