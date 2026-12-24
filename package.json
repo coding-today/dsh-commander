@@ -1,6 +1,6 @@
 {
   "name": "@coding-today/dsh-commander",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "把「指挥官」多专家协作方法论做成 DeepSeek Harness 插件：常驻纪律、19 位专家的派遣要求、派发闸门、专家交接单、记分牌与经验台账，以及侧边栏专家进度面板。",
   "engines": {
     "node": "^24.22.3 || >=26.13.1",

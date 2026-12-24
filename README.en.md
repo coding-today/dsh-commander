@@ -10,7 +10,7 @@
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MITNC--1.0-e05d44?style=flat-square&labelColor=0b0f17)](LICENSE)
 
-[**English**](README.en.md) · [简体中文](README.md) · [Release notes](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
+[**English**](README.en.md) · [简体中文](README.md) · [Release notes](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.2)
 
 </div>
 
@@ -84,7 +84,7 @@ Install it into a Web profile and restart DSH. By default every session gains fi
 ### 1. Install into the Web profile
 
 ```bash
-dsh plugin --profile web add @coding-today/dsh-commander@0.2.1
+dsh plugin --profile web add @coding-today/dsh-commander@0.2.2
 ```
 
 Requires **DeepSeek Harness `>=0.3.0-rc.5 || >=0.4.0-alpha.1`** and **Node.js `^24.22.3 || >=26.13.1`**.
@@ -304,7 +304,7 @@ rm -rf ~/.dsh/profiles/<profile>/node_modules/@deepseek-ai/dsh-tools
 # Option 2: use the third button in the crash dialog: "Disable third-party plugins, back up profile patch, and restart"
 ```
 
-Then upgrade to `v0.2.1` (`dsh plugin --profile web add @coding-today/dsh-commander@0.2.1`) and restart. `test/package.test.mjs` blocks any change that puts `@deepseek-ai/*` back into `dependencies`.
+Then upgrade to `v0.2.2` (`dsh plugin --profile web add @coding-today/dsh-commander@0.2.2`) and restart. `test/package.test.mjs` blocks any change that puts `@deepseek-ai/*` back into `dependencies`.
 
 ## Compatibility
 

@@ -10,7 +10,7 @@
 [![tests](https://img.shields.io/badge/tests-115%20passing-3fb950?style=flat-square&labelColor=0b0f17)](https://github.com/coding-today/dsh-commander/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MITNC--1.0-e05d44?style=flat-square&labelColor=0b0f17)](LICENSE)
 
-[**简体中文**](README.md) · [English](README.en.md) · [发布说明](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1)
+[**简体中文**](README.md) · [English](README.en.md) · [发布说明](https://github.com/coding-today/dsh-commander/releases/tag/v0.2.2)
 
 </div>
 
@@ -84,7 +84,7 @@
 ### 1. 装进 Web profile
 
 ```bash
-dsh plugin --profile web add @coding-today/dsh-commander@0.2.1
+dsh plugin --profile web add @coding-today/dsh-commander@0.2.2
 ```
 
 需要 **DeepSeek Harness `>=0.3.0-rc.5 || >=0.4.0-alpha.1`** 和 **Node.js `^24.22.3 || >=26.13.1`**。
@@ -305,7 +305,7 @@ rm -rf ~/.dsh/profiles/<profile>/node_modules/@deepseek-ai/dsh-tools
 # 方案二：用崩溃弹窗第三个按钮「Disable third-party plugins, back up profile patch, and restart」
 ```
 
-然后升级到 `v0.2.1`（`dsh plugin --profile web add @coding-today/dsh-commander@0.2.1`）并重启。`test/package.test.mjs` 会拦住任何把 `@deepseek-ai/*` 写回 `dependencies` 的改动。
+然后升级到 `v0.2.2`（`dsh plugin --profile web add @coding-today/dsh-commander@0.2.2`）并重启。`test/package.test.mjs` 会拦住任何把 `@deepseek-ai/*` 写回 `dependencies` 的改动。
 
 ## 兼容性
 

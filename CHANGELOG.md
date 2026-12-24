@@ -3,7 +3,7 @@
 本文件格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [0.2.2] - 2026-12-24
 
 ### Changed
 
@@ -139,7 +139,8 @@
 - 名册与专家要求硬编码在 `lib/experts.js`，增删专家需要改代码并重跑 `scripts/render-roster.mjs`。
 - 插件不做消息投递：横向通信靠宿主的 agent team，插件只产出交接单与 `peers` 白名单校验。
 
-[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/coding-today/dsh-commander/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.2
 [0.2.1]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.1
 [0.2.0]: https://github.com/coding-today/dsh-commander/releases/tag/v0.2.0
 [0.1.0-rc.1]: https://github.com/coding-today/dsh-commander/releases/tag/v0.1.0-rc.1
